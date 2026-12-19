@@ -3,6 +3,7 @@
 from typing import Any, Dict, List
 
 from lark import Lark, Transformer, UnexpectedInput
+from lark.exceptions import VisitError
 
 from src.evaluator import ConfigEvaluationError, evaluate_postfix
 from src.grammar import CONFIG_GRAMMAR
@@ -76,5 +77,7 @@ def parse_config(text: str) -> Dict[str, Any]:
     transformer = ConfigTransformer()
     try:
         return transformer.transform(tree)
-    except ConfigEvaluationError as exc:
-        raise ConfigSyntaxError(str(exc)) from exc
+    except VisitError as exc:
+        if isinstance(exc.orig_exc, ConfigEvaluationError):
+            raise ConfigSyntaxError(str(exc.orig_exc)) from exc
+        raise

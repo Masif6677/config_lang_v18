@@ -29,8 +29,8 @@ CONFIG_GRAMMAR = r"""
     NAME: /[a-zA-Z]+/
     NUMBER: /[+-]?\d+/
 
-    SINGLE_COMMENT: /C[^\r\n]*/
-    MULTI_COMMENT: /\{-(.|\r|\n)*?-\}/
+    SINGLE_COMMENT.2: /C[^\r\n]*/
+    MULTI_COMMENT.2: /\{-(.|\r|\n)*?-\}/
 
     %ignore SINGLE_COMMENT
     %ignore MULTI_COMMENT
